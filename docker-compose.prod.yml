@@ -1,0 +1,35 @@
+services:
+  app:
+    image: ghcr.io/aldo-leka/trapvaluegame-app:${IMAGE_TAG:-latest}
+    container_name: trapvalue-app
+    restart: unless-stopped
+    env_file:
+      - ./.env.production
+    expose:
+      - "8080"
+    depends_on:
+      - api
+    networks:
+      - ingress
+      - app
+
+  api:
+    image: ghcr.io/aldo-leka/trapvaluegame-api:${IMAGE_TAG:-latest}
+    container_name: trapvalue-api
+    restart: unless-stopped
+    env_file:
+      - ./.env.production
+    volumes:
+      - /root/trapvaluegame-data/shared:/shared
+    expose:
+      - "8000"
+    networks:
+      - ingress
+      - app
+
+networks:
+  ingress:
+    external: true
+    name: yhp99hliq5cujkenfl2ln6rp
+  app:
+    name: trapvalue-internal
